@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
-const API = 'http://localhost:8000/api';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').replace(/\/$/, '');
 
 function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('requests'); // 'requests' | 'accounts' | 'courses' | 'reports'

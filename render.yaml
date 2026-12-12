@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: integrated-learning-portal-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

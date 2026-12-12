@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
-const API = 'http://localhost:8000/api';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').replace(/\/$/, '');
 const bloomsLabels = {
   K1: 'K1 (Remember)', K2: 'K2 (Understand)', K3: 'K3 (Apply)',
   K4: 'K4 (Analyze)', K5: 'K5 (Evaluate)', K6: 'K6 (Create)'
